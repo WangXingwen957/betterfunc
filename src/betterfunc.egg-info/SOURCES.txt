@@ -1,0 +1,13 @@
+LICENSE
+README.md
+pyproject.toml
+src/betterfunc/__init__.py
+src/betterfunc/__init__.pyi
+src/betterfunc/betterfunc.py
+src/betterfunc/ptr.py
+src/betterfunc/py.typed
+src/betterfunc.egg-info/PKG-INFO
+src/betterfunc.egg-info/SOURCES.txt
+src/betterfunc.egg-info/dependency_links.txt
+src/betterfunc.egg-info/top_level.txt
+tests/test_package.py

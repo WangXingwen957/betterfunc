@@ -1,0 +1,109 @@
+Metadata-Version: 2.4
+Name: betterfunc
+Version: 0.1.0
+Summary: Convenient Python I/O helpers with optional text cleanup.
+License: MIT License
+        
+        Copyright (c) 2026 WangXingwen957
+        
+        Permission is hereby granted, free of charge, to any person obtaining a copy
+        of this software and associated documentation files (the "Software"), to deal
+        in the Software without restriction, including without limitation the rights
+        to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+        copies of the Software, and to permit persons to whom the Software is
+        furnished to do so, subject to the following conditions:
+        
+        The above copyright notice and this permission notice shall be included in all
+        copies or substantial portions of the Software.
+        
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+        IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+        AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+        LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+        OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+        SOFTWARE.
+        
+Project-URL: Homepage, https://github.com/WangXingwen957/betterfunc
+Project-URL: Repository, https://github.com/WangXingwen957/betterfunc
+Project-URL: Issues, https://github.com/WangXingwen957/betterfunc/issues
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3 :: Only
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Dynamic: license-file
+
+# betterfunc
+
+[English](./langs/en.md)
+
+### betterfunc 提供了增强版 Python I/O 函数，包括 `print`、`input`、`split` 和 `colorful_print`，支持清理输出或输入中的空格、网址、数字和敏感词。
+
+支持 Python 3.10 及以上版本。
+
+## 如何下载？
+```bash
+pip install git+https://github.com/WangXingwen957/betterfunc.git
+```
+
+如果出现类似
+```bash
+git: command not found
+```
+请先安装 Git 命令行工具，然后重试安装。
+
+也可以在克隆仓库后从本地安装：
+```bash
+python -m pip install .
+```
+
+## 如何导入？
+1. 直接导入（不推荐，要先写betterfunc.才能写函数）
+```python
+import betterfunc
+betterfunc.print('https://github.com', rm_url=True) # 使用示例
+```
+
+2. 从betterfunc导入所有函数（推荐）
+```python
+from betterfunc import *
+print('https://github.com', rm_url=True) # 使用示例
+```
+
+3. 从betterfunc导入部分函数（备选）
+```python
+from betterfunc import print, colorful_print
+print('https://github.com', rm_url=True) # 使用示例
+```
+
+## 如何使用？
+```python
+from betterfunc import *
+# v print()被替换为新的better函数
+print # （鼠标悬停查看编辑器提示）
+#---------------------------------
+def print(*args: Any, sep: str = "",
+end: str = "\n", file: Any = None, 
+flush: bool = True,
+block_offen_words: bool = True, 
+limit_text_length: int = -1, 
+clean_extra_space: bool = False,
+rm_url: bool = False,
+rm_number: bool = False) -> None:...
+#---------------------------------
+```
+
+## 如何卸载？
+```bash
+pip uninstall betterfunc
+```
+
+## 许可证
+[MIT](./LICENSE)
