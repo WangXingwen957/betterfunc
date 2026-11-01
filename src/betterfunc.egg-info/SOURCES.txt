@@ -4,6 +4,8 @@ pyproject.toml
 src/betterfunc/__init__.py
 src/betterfunc/__init__.pyi
 src/betterfunc/betterfunc.py
+src/betterfunc/io_init.py
+src/betterfunc/log.py
 src/betterfunc/ptr.py
 src/betterfunc/py.typed
 src/betterfunc.egg-info/PKG-INFO

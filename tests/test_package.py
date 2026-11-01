@@ -1,12 +1,15 @@
 import io
+import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 from unittest.mock import patch
 
 import betterfunc
 import betterfunc.betterfunc as betterfunc_module
+import betterfunc.log as log_module
 
 
 class PackageTests(unittest.TestCase):
@@ -50,6 +53,53 @@ class PackageTests(unittest.TestCase):
                 )
         self.assertEqual(output.getvalue(), "question ######")
         self.assertEqual(answer, "answer ######")
+
+    def test_split_list_of_delimiters_honors_maxsplit(self):
+        self.assertEqual(
+            betterfunc.split("a,b;c", [",", ";"], maxsplit=1),
+            ["a", "b;c"],
+        )
+
+    def test_split_list_supports_multi_character_delimiters(self):
+        self.assertEqual(
+            betterfunc.split("a||b::c", ["||", "::"]),
+            ["a", "b", "c"],
+        )
+
+    def test_split_list_rejects_empty_delimiter(self):
+        with self.assertRaises(ValueError):
+            betterfunc.split("abc", [""])
+
+    def test_text_length_limit_applies_after_cleanup(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            betterfunc.print(
+                "123",
+                limit_text_length=2,
+                rm_number=True,
+                block_offen_words=False,
+            )
+        self.assertEqual(output.getvalue(), "##\n")
+
+    def test_failed_set_file_does_not_change_logging_state(self):
+        previous_file, previous_path = log_module.file, log_module.pathf
+        previous_cwd = os.getcwd()
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                os.chdir(directory)
+                log_module.file = False
+                log_module.pathf = "previous.log"
+                with self.assertRaises(FileNotFoundError):
+                    log_module.set_file("missing.log")
+                self.assertFalse(log_module.file)
+                self.assertEqual(log_module.pathf, "previous.log")
+                with redirect_stdout(io.StringIO()):
+                    log_module.print("still writes to stdout")
+                self.assertFalse(os.path.exists("NoFile"))
+                os.chdir(previous_cwd)
+        finally:
+            os.chdir(previous_cwd)
+            log_module.file, log_module.pathf = previous_file, previous_path
 
 
 if __name__ == "__main__":
