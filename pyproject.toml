@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "betterfunc"
-version = "0.1.0"
+version = "0.1.1"
 description = "Convenient Python I/O helpers with optional text cleanup."
 readme = "README.md"
 license = { file = "LICENSE" }

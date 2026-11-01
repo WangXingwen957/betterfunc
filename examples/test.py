@@ -1,5 +1,5 @@
 from betterfunc import *
-import betterfunc.log as log
+from betterfunc import log
 
 print("hello world https://github.com 123456",
       rm_url=True, rm_number=True)
@@ -8,3 +8,4 @@ colorful_print("hello world https://github.com 123456",
 print("hello world https://github.com 123456",
       rm_url=True, rm_number=True)
 log.print('Helloworld!')
+log.succs('Thanks for using!')

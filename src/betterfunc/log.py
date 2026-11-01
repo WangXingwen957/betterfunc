@@ -49,7 +49,7 @@ def error(text : str, sep : str = ' ', flush=True):
     输出错误日志并返回1
     """
     colorful_print(f'[{strftime("%Y-%m-%d %H:%M:%S")}] {text}!', color=
-        {(0, 20) : '34', (21, len(text) + 21) : '31'}, sep=sep, flush=flush)
+        {(0, 20) : '34', (21, len(text) + 22) : '31'}, sep=sep, flush=flush)
     exit(1)
 
 def succs(text : str, sep : str = ' ', flush=True):
@@ -57,7 +57,7 @@ def succs(text : str, sep : str = ' ', flush=True):
     输出成功提示并返回0
     """
     colorful_print(f'[{strftime("%Y-%m-%d %H:%M:%S")}] {text}~', color=
-        {(0, 20) : '34', (21, len(text) + 21) : '32'}, sep=sep, flush=flush)
+        {(0, 20) : '34', (21, len(text) + 22) : '32'}, sep=sep, flush=flush)
     exit(0)
 
 def info_gui(name : str, text : str):
