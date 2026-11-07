@@ -2,6 +2,11 @@
 
 [English](./langs/changelogen.md)
 
+## 0.1.2
+- 新增了cpp模块
+- 优化了```colorful_print```的警告方式
+- 作者终于想起来要改PKG-INFO的version了
+
 ## 0.1.1
 
 - 修复了一些BUG

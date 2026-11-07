@@ -1,10 +1,13 @@
 import ctypes
-import os
+import sys
 from ctypes import wintypes
 
 
 def _enable_windows_ansi():
-    if os.name != 'nt': return True
+    if sys.platform != "win32":
+        if sys.platform == "darwin":
+            print('当前不是Windows系统，colorful_print功能在Mac旧终端不可用')
+        return True
     kernel32 = ctypes.WinDLL('kernel32', use_last_error=True)
     STD_OUTPUT_HANDLE = wintypes.DWORD(-11)
     ENABLE_VIRTUAL_TERMINAL_PROCESSING = 0x0004
