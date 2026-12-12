@@ -14,5 +14,5 @@ src/betterfunc.egg-info/PKG-INFO
 src/betterfunc.egg-info/SOURCES.txt
 src/betterfunc.egg-info/dependency_links.txt
 src/betterfunc.egg-info/top_level.txt
-src/betterfunc/config/__pycache__/__init__.cpython-313.pyc
+tests/test_cpp.py
 tests/test_package.py

@@ -6,6 +6,7 @@
 - 新增了cpp模块
 - 优化了```colorful_print```的警告方式
 - 作者终于想起来要改PKG-INFO的version了
+- 解决了直接pip install betterfunc时使用cpp找不到cpp-compilation目录的问题
 
 ## 0.1.1
 

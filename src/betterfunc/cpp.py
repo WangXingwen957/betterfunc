@@ -1,7 +1,10 @@
 import os
 import shutil
 import subprocess
+import tempfile
 
+if not os.path.exists(os.path.join(os.path.dirname(__file__), 'config', 'cpp-compilation')):
+    os.makedirs(os.path.join(os.path.dirname(__file__), 'config', 'cpp-compilation'))
 
 def find_gpp():
     """
@@ -28,9 +31,9 @@ def run_complete(source_code: str):
     """
     运行完整C++程序
     """
-    cpp_path = os.path.join(os.path.dirname(__file__), "config", "cpp-compilation", "complete.cpp")
-    exe_path = os.path.join(os.path.dirname(__file__), "config", "cpp-compilation", "complete.exe")
-    try:
+    with tempfile.TemporaryDirectory() as temp_dir:
+        cpp_path = os.path.join(temp_dir, "complete.cpp")
+        exe_path = os.path.join(temp_dir, "complete.exe")
         with open(cpp_path, "w") as f:
             f.write(source_code)
         subprocess.run(
@@ -40,11 +43,6 @@ def run_complete(source_code: str):
             text=True,
         )
         subprocess.run([exe_path], check=True)
-    finally:
-        if os.path.exists(cpp_path):
-            os.remove(cpp_path)
-        if os.path.exists(exe_path):
-            os.remove(exe_path)
 
 
 def run_no_framework(cmd_no_framework: str, using_namespace_std: bool = True):
