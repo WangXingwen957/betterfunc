@@ -1,6 +1,7 @@
 import importlib
 import os
 import subprocess
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -10,6 +11,14 @@ with patch("shutil.which", return_value="g++"), patch("subprocess.run"):
 
 
 class CppTests(unittest.TestCase):
+    def test_cpp_compilation_directory_is_in_system_temp(self):
+        expected_dir = os.path.join(
+            tempfile.gettempdir(), "betterfunc", "config", "cpp-compilation"
+        )
+
+        self.assertEqual(cpp_module.cpp_compilation_dir, expected_dir)
+        self.assertTrue(os.path.isdir(expected_dir))
+
     def test_run_complete_uses_temporary_directory(self):
         with patch.object(cpp_module.subprocess, "run") as run:
             cpp_module.run_complete("int main() {}")

@@ -3,8 +3,9 @@ import shutil
 import subprocess
 import tempfile
 
-if not os.path.exists(os.path.join(os.path.dirname(__file__), 'config', 'cpp-compilation')):
-    os.makedirs(os.path.join(os.path.dirname(__file__), 'config', 'cpp-compilation'))
+from .log import print as _log_print
+
+logs: bool = True # you can change it to 'False' to close the logs
 
 def find_gpp():
     """
@@ -18,14 +19,16 @@ def find_gpp():
             check=True, stdout=subprocess.PIPE
             )
     except subprocess.CalledProcessError:
-        return None
+        raise FileNotFoundError('未找到g++编译器')
     return gpp_path
 
 
 path_to_gpp = find_gpp()
-if path_to_gpp is None:
-    raise FileNotFoundError('未找到g++编译器')
+    
 
+def _log2_print(text: str):
+    if logs:
+        _log_print(text)
 
 def run_complete(source_code: str):
     """
@@ -34,6 +37,7 @@ def run_complete(source_code: str):
     with tempfile.TemporaryDirectory() as temp_dir:
         cpp_path = os.path.join(temp_dir, "complete.cpp")
         exe_path = os.path.join(temp_dir, "complete.exe")
+        _log2_print(f"正在编译C++程序，源文件路径: {cpp_path}, \n可执行文件路径: {exe_path}")
         with open(cpp_path, "w") as f:
             f.write(source_code)
         subprocess.run(
@@ -42,6 +46,7 @@ def run_complete(source_code: str):
             stdout=subprocess.PIPE,
             text=True,
         )
+        _log2_print(f"正在运行可执行文件: {exe_path}")
         subprocess.run([exe_path], check=True)
 
 
@@ -60,8 +65,16 @@ int main() {{
 \treturn 0;
 }}
 '''
+    _log2_print(f"正在运行补全后的C++程序:\n{template}")
     run_complete(template)
 
+def run_file(file_path: str):
+    """
+    运行C++文件
+    """
+    with open(file_path, "r") as f:
+        source_code = f.read()
+    run_complete(source_code)
 
 if __name__ == '__main__':
     run_complete('''
@@ -73,3 +86,4 @@ int main() {
 }
 ''')
     run_no_framework("long long x;cin >> x;if(cin.fail()) cout << \"oh no!\" << endl;else cout << \"hello world\" << endl << x << endl;")
+    run_file("./test.cpp/config/test.cpp")
